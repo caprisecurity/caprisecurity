@@ -1,109 +1,90 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=220&section=header&text=capri&fontSize=90&fontColor=ff2e8a&fontAlignY=38&desc=AI%20Security%20Research&descAlignY=58&descSize=22&animation=fadeIn" width="100%"/>
+<a href="https://caprisecurity.github.io/ai-security-writeups/">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d0d0d,50:1a001a,100:ff2e8a&height=240&section=header&text=CAPRI&fontSize=100&fontColor=ff2e8a&fontAlignY=40&desc=AI%20%2F%20LLM%20Security%20Research&descAlignY=60&descSize=18&descColor=cc99bb&animation=fadeIn&stroke=ff2e8a&strokeWidth=1" width="100%"/>
+</a>
 
-<a href="https://x.com/capri207"><img src="https://img.shields.io/badge/@capri207-000000?style=for-the-badge&logo=x&logoColor=white"/></a>
-<a href="https://caprisecurity.github.io/ai-security-writeups/"><img src="https://img.shields.io/badge/writeups-ff2e8a?style=for-the-badge&logo=githubpages&logoColor=white"/></a>
-<a href="https://huntr.com/users/capri207"><img src="https://img.shields.io/badge/huntr-1a1a2e?style=for-the-badge&logo=bugcrowd&logoColor=white"/></a>
+<img src="https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&size=15&duration=2500&pause=800&color=FF2E8A&center=true&vCenter=true&multiline=true&width=620&height=80&lines=%5BSYSTEM%5D+scanning+LLM+attack+surface...;%5BFOUND%5D+6+confirmed+vulnerabilities;%5BSTATUS%5D+offensive+testing+before+anyone+else" alt="Typing SVG"/>
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&size=16&duration=3000&pause=1000&color=FF2E8A&center=true&vCenter=true&multiline=true&width=600&height=70&lines=red-teaming+LLMs%2C+RAG+%26+autonomous+agents;finding+attack+surfaces+before+anyone+audits+them" alt="Typing SVG"/>
+<a href="https://caprisecurity.github.io/ai-security-writeups/"><img src="https://img.shields.io/badge/🌐_WRITEUPS-ff2e8a?style=for-the-badge&logoColor=white&labelColor=1a001a"/></a>
+<a href="https://x.com/capri207"><img src="https://img.shields.io/badge/𝕏_@capri207-000000?style=for-the-badge&logo=x&logoColor=white&labelColor=111111"/></a>
+<a href="https://huntr.com/users/capri207"><img src="https://img.shields.io/badge/🐛_HUNTR-1a001a?style=for-the-badge&logoColor=white&labelColor=1a001a&color=ff2e8a"/></a>
+<a href="https://caprisecurity.github.io/ai-security-writeups/agent-breaker-lakera.html"><img src="https://img.shields.io/badge/🎮_AGENT_BREAKER-39ffb0?style=for-the-badge&logoColor=black&labelColor=001a0d&color=39ffb0"/></a>
 
 </div>
 
----
-
-<div align="center">
+<br/>
 
 ```
-  ██████╗ █████╗ ██████╗ ██████╗ ██╗
- ██╔════╝██╔══██╗██╔══██╗██╔══██╗██║
- ██║     ███████║██████╔╝██████╔╝██║
- ██║     ██╔══██║██╔═══╝ ██╔══██╗██║
- ╚██████╗██║  ██║██║     ██║  ██║██║
-  ╚═════╝╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝╚═╝
+╔══════════════════════════════════════════════════════════════╗
+║  red-teaming LLMs, RAG pipelines & autonomous agents         ║
+║  static code audits · prompt injection · tool-call hijack    ║
+║  finding attack surfaces that ship before anyone audits them ║
+╚══════════════════════════════════════════════════════════════╝
 ```
 
-</div>
+---
+
+## `❯ findings`
+
+| target | vuln | impact | status |
+|--------|------|--------|--------|
+| [**AgentFlow**](https://github.com/PHclaw/agentflow) | Eval injection via LLM tool call | Arbitrary code execution (CWE-95) | ✅ **credited** |
+| [**sap-data-mcp**](https://github.com/w1ccc/sap-data-mcp/pull/4) | Incomplete blocklist on SAP tables | SECSTORE + SAPUSER readable | ✅ PR merged |
+| [**ai-real-estate-assistant**](https://github.com/AleksNeStu/ai-real-estate-assistant) | BOLA on lead routes | Cross-account read/write | ✅ **credited** |
+| [**NexusDesk**](https://www.nexusdesk.ai) | Customer memory → system role | Persistent privilege escalation | 🔄 in progress |
+| [**concilium/web-server**](https://caprisecurity.github.io/ai-security-writeups/opensource.html) ×2 | Path traversal | Arbitrary file read | ✅ fixed |
+| [**concilium/server**](https://caprisecurity.github.io/ai-security-writeups/opensource.html) | Open redirect | Unvalidated target | ✅ fixed |
+
+> `[!]` **pattern tracked across 20+ repos** — user memory injected into system-role with no trust label  
+> the most widespread unaudited class in LLM agent codebases
 
 ---
 
-## `> confirmed findings`
-
-| 🎯 target | 🔍 vulnerability | 🏁 status |
-|-----------|-----------------|-----------|
-| [**AgentFlow**](https://github.com/PHclaw/agentflow) | Eval injection via LLM tool call — arbitrary code execution (CWE-95) | ✅ fixed · **credited** |
-| [**sap-data-mcp**](https://github.com/w1ccc/sap-data-mcp/pull/4) | Incomplete blocklist — SAP SECSTORE & SAPUSER readable with no auth | ✅ fixed · PR merged |
-| [**NexusDesk**](https://www.nexusdesk.ai) | Customer memory injected unescaped into system-role message | 🔄 fix in progress |
-| [**ai-real-estate-assistant**](https://github.com/AleksNeStu/ai-real-estate-assistant) | BOLA on lead routes + public capture endpoint writing cross-account | ✅ fixed · **credited** |
-| **concilium/web-server** (×2) | Path traversal — arbitrary file read via `../` sequences | ✅ fixed |
-| **concilium/server** | Open redirect — unvalidated target parameter | ✅ fixed |
-
-<div align="center">
-
-> 🧬 **pattern mapped across 20+ repos:** user-controlled memory injected unescaped into system-role messages  
-> the most widespread unaudited attack surface in LLM agent codebases today
-
-</div>
-
----
-
-## `> attack surface`
-
-<div align="center">
+## `❯ techniques`
 
 ```python
-class CapriResearch:
-    
-    targets = [
-        "LLM agents with tool access",
-        "RAG pipelines with external data ingestion", 
-        "multi-agent frameworks (CrewAI, AutoGPT, ...)",
-        "MCP servers with file/command access",
-        "AI SaaS with memory / personalization",
-    ]
-    
-    techniques = [
-        "indirect prompt injection via processed documents",
-        "user memory → system-role privilege escalation",  # 20+ instances found
-        "tool-call hijacking in agentic pipelines",
-        "guardrail bypass: multi-turn / encoding / fragmentation",
-        "path traversal & BOLA in AI backend routes",
-        "eval injection via LLM-generated code (CWE-95)",
-    ]
-    
-    method = "static code audit → trace full data flow → prove exploit → propose fix"
+attack_surface = {
+    "indirect_injection":   "payload hidden in documents the agent processes",
+    "memory_escalation":    "user data promoted to system-role authority",   # 20+ repos
+    "tool_hijacking":       "agent redirected to attacker-controlled calls",
+    "guardrail_bypass":     "multi-turn / encoding / fragmentation / persona",
+    "eval_injection":       "LLM-generated code executed unsandboxed (CWE-95)",
+    "path_traversal":       "../ sequences in file-handling AI backends",
+}
+
+method = "read the code → trace the chain → prove it → fix it"
 ```
 
+---
+
+## `❯ stats`
+
+<div align="center">
+
+[![vulns](https://img.shields.io/badge/confirmed_vulns-6-ff2e8a?style=flat-square&labelColor=0d0d0d)](https://caprisecurity.github.io/ai-security-writeups/opensource.html)
+[![pattern](https://img.shields.io/badge/memory→system_pattern-20%2B_repos-ff2e8a?style=flat-square&labelColor=0d0d0d)](https://caprisecurity.github.io/ai-security-writeups/opensource.html)
+[![credits](https://img.shields.io/badge/public_credits-2-ff2e8a?style=flat-square&labelColor=0d0d0d)](https://caprisecurity.github.io/ai-security-writeups/opensource.html)
+[![disclosure](https://img.shields.io/badge/disclosure-responsible-39ffb0?style=flat-square&labelColor=0d0d0d)](https://caprisecurity.github.io/ai-security-writeups/)
+
+<br/>
+
+<a href="https://caprisecurity.github.io/ai-security-writeups/">
+<img src="https://github-readme-stats.vercel.app/api?username=caprisecurity&show_icons=true&theme=radical&bg_color=0d0d0d&border_color=ff2e8a&title_color=ff2e8a&icon_color=ff2e8a&text_color=cc99bb&ring_color=ff2e8a" height="140"/>
+</a>
+
 </div>
 
 ---
 
-## `> stats`
-
 <div align="center">
 
-![](https://img.shields.io/badge/confirmed%20vulns-6-ff2e8a?style=flat-square&labelColor=0d1117&logo=shield&logoColor=ff2e8a)
-![](https://img.shields.io/badge/pattern%20instances-20%2B-ff2e8a?style=flat-square&labelColor=0d1117)
-![](https://img.shields.io/badge/public%20credits-2-ff2e8a?style=flat-square&labelColor=0d1117)
-![](https://img.shields.io/badge/repos%20audited-6-ff2e8a?style=flat-square&labelColor=0d1117)
-![](https://img.shields.io/badge/disclosure-responsible-39ffb0?style=flat-square&labelColor=0d1117)
+**`📩 DM for audit engagements`**
 
-<br/>
-
-<img src="https://github-readme-stats.vercel.app/api?username=caprisecurity&show_icons=true&theme=radical&bg_color=0d1117&border_color=ff2e8a&title_color=ff2e8a&icon_color=ff2e8a&text_color=ffffff" height="150"/>
-
-</div>
-
----
-
-<div align="center">
-
-📩 **available for audit engagements** · DM on X or email via writeups site
-
-<br/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=120&section=footer" width="100%"/>
+<a href="https://caprisecurity.github.io/ai-security-writeups/">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff2e8a,50:1a001a,100:0d0d0d&height=120&section=footer" width="100%"/>
+</a>
 
 </div>
